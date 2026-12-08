@@ -119,7 +119,9 @@ impl<T: Transport> Server<T> {
             .notification_handler(
                 "notifications/initialized",
                 Self::handle_initialized(state.clone()),
-            );
+            )
+            // MCP: the receiver of a ping MUST respond with an empty result.
+            .request_handler("ping", |_: serde_json::Value| Ok(serde_json::json!({})));
         if let Some(tools) = builder.tools {
             // Add tools handlers if not already present
             let tools = Arc::new(tools);
